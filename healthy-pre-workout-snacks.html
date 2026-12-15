@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Healthy Pre-Workout Snacks | Forme &amp; Flow</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ===== BASE (same as services.html) ===== */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f4f9f6;
+            color: #1f2d2a;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #1f7a5c;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .nav-logo {
+            height: 90px;
+            border-radius: 16px;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        nav a {
+            display: block;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: background 0.2s;
+        }
+
+        nav a:hover {
+            background: #c7c0e0;
+            color: #1f2d2a;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 32px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            color: #1f7a5c;
+            font-size: 2.4rem;
+            margin-bottom: 20px;
+        }
+
+        /* ===== BACKGROUND (dots + soft circles, same as services.html) ===== */
+        .about-page {
+            position: relative;
+            overflow-x: hidden;
+            background-color: #f4f8f5;
+            background-image: radial-gradient(rgba(31, 122, 92, 0.12) 1.5px, transparent 1.5px);
+            background-size: 28px 28px;
+        }
+
+        .about-page::before,
+        .about-page::after {
+            content: "";
+            position: fixed;
+            border-radius: 50%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .about-page::before {
+            width: 420px;
+            height: 420px;
+            background: rgba(31, 122, 92, 0.10);
+            top: 120px;
+            left: -140px;
+        }
+
+        .about-page::after {
+            width: 360px;
+            height: 360px;
+            background: rgba(74, 156, 166, 0.12);
+            bottom: 40px;
+            right: -120px;
+        }
+
+        /* ===== SECTIONS ===== */
+        .plan {
+            margin-bottom: 36px;
+        }
+
+        .plan-1 {
+            --accent: #1f7a5c;
+            --soft: #e8f4ee;
+        }
+
+        .plan-2 {
+            --accent: #590b75;
+            --soft: #f3e6fa;
+        }
+
+        .plan-3 {
+            --accent: #2f6fb0;
+            --soft: #e9f1fa;
+        }
+
+        .plan-4 {
+            --accent: #ac3a71;
+            --soft: #f9e6f6;
+        }
+
+        .plan h2 {
+            font-size: 1.5rem;
+            margin: 40px 0 14px;
+            padding-left: 14px;
+            border-left: 6px solid var(--accent);
+            color: var(--accent);
+        }
+
+        .plan-desc {
+            margin: 0 0 16px;
+            color: #4a5a52;
+            font-size: 1.05rem;
+        }
+
+        /* ===== TABLES ===== */
+        .table-wrap {
+            overflow-x: auto;
+            border-radius: 14px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+        }
+
+        table {
+            width: 100%;
+            min-width: 640px;
+            border-collapse: collapse;
+            background: #ffffff;
+        }
+
+        th {
+            background: var(--accent);
+            color: #ffffff;
+            text-align: left;
+            padding: 14px 16px;
+            font-size: 0.95rem;
+            letter-spacing: 0.03em;
+        }
+
+        td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #e6ece9;
+            vertical-align: top;
+            line-height: 1.6;
+        }
+
+        tbody tr:nth-child(even) {
+            background: var(--soft);
+        }
+
+        tbody tr:hover {
+            background: #fff6d6;
+        }
+
+        td:first-child {
+            font-weight: 700;
+            color: var(--accent);
+            min-width: 170px;
+        }
+
+        /* Table 1 (three-col): Timing / Rule | Target | Details */
+        .three-col td:nth-child(2) {
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .three-col td:nth-child(3) {
+            color: #33423d;
+        }
+
+        /* Table 2 (meal-plan): Day | Workout Focus | 60-90 Min | 15-30 Min */
+        .meal-plan td:first-child {
+            min-width: 110px;
+        }
+
+        .meal-plan td:nth-child(2) {
+            font-weight: 700;
+            color: #4a5a55;
+        }
+
+        .meal-plan td:nth-child(3),
+        .meal-plan td:nth-child(4) {
+            font-weight: 400;
+            color: #33423d;
+        }
+
+        /* Table 3 (snack-schedule): Workout | Time | Snack & Timing | Calories | Carbs | Protein */
+        .snack-schedule td:nth-child(2) {
+            white-space: nowrap;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .snack-schedule td:nth-child(3) {
+            font-weight: 400;
+            color: #33423d;
+            min-width: 260px;
+        }
+
+        .snack-schedule td:nth-child(3) strong {
+            color: var(--accent);
+        }
+
+        .snack-schedule td:nth-child(4),
+        .snack-schedule td:nth-child(5),
+        .snack-schedule td:nth-child(6) {
+            white-space: nowrap;
+            font-weight: 700;
+            color: #1f2d2a;
+        }
+
+        /* Table 4 (habits): Topic | What to Do */
+        .habits td:nth-child(2) {
+            font-weight: 400;
+            color: #33423d;
+        }
+
+        /* ===== BACK BUTTON ===== */
+        .back-link {
+            display: inline-block;
+            background: #1f7a5c;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 12px 24px;
+            border-radius: 999px;
+            margin: 10px 0 40px;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .back-link:hover,
+        .back-link:focus-visible {
+            background: #4f9ea8;
+            color: #ffffff;
+            outline: none;
+        }
+    </style>
+</head>
+<body class="about-page">
+
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home Page</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="purchase.html">Purchase</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </nav>
+
+        <img src="logo.jpg" alt="Forme &amp; Flow logo" class="nav-logo">
+    </header>
+
+    <main>
+        <h1>Healthy Pre-Workout Snacks</h1>
+
+        <!-- Timing & Rules -->
+        <section class="plan plan-1">
+            <h2>Pre-Workout Timing &amp; Nutrient Rules</h2>
+            <div class="table-wrap">
+                <table class="three-col">
+                    <thead>
+                        <tr>
+                            <th>Timing / Rule</th>
+                            <th>Target</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>60–120 minutes before training (Mini-Meal)</td>
+                            <td>~250–350 kcal</td>
+                            <td>Eat 30–50g of complex or mixed carbohydrates with 15–25g of lean protein and low-to-moderate fat for sustained energy during longer or heavier sessions.</td>
+                        </tr>
+                        <tr>
+                            <td>15–45 minutes before training (Quick Fuel)</td>
+                            <td>~120–200 kcal</td>
+                            <td>Choose 20–35g of fast-digesting simple carbohydrates with minimal fat and fiber so your stomach empties quickly without cramping.</td>
+                        </tr>
+                        <tr>
+                            <td>Keep fat and heavy fiber low</td>
+                            <td>Low fat &amp; fiber</td>
+                            <td>High amounts of butter, oils, fried foods, or raw cruciferous vegetables slow digestion and can cause bloating or sluggishness during exercise.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 7-Day Rotation -->
+        <section class="plan plan-2">
+            <h2>7-Day Pre-Workout Snack Rotation (By Workout Type)</h2>
+            <div class="table-wrap">
+                <table class="meal-plan">
+                    <thead>
+                        <tr>
+                            <th>Day</th>
+                            <th>Workout Focus</th>
+                            <th>60–90 Min Pre-Workout Option</th>
+                            <th>15–30 Min Pre-Workout Option</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Monday</td>
+                            <td>Heavy Lower Body</td>
+                            <td>½ cup oatmeal cooked with 1 scoop protein &amp; berries</td>
+                            <td>1 large banana + 1 espresso shot</td>
+                        </tr>
+                        <tr>
+                            <td>Tuesday</td>
+                            <td>Upper Body Push</td>
+                            <td>2 slices sourdough toast with 2 scrambled egg whites &amp; 1 whole egg</td>
+                            <td>2 rice cakes with 1 tbsp honey</td>
+                        </tr>
+                        <tr>
+                            <td>Wednesday</td>
+                            <td>Steady-State Cardio</td>
+                            <td>1 medium sweet potato (baked) with ½ cup cottage cheese</td>
+                            <td>1 cup applesauce + a pinch of cinnamon</td>
+                        </tr>
+                        <tr>
+                            <td>Thursday</td>
+                            <td>Upper Body Pull</td>
+                            <td>Whole-grain wrap with 90g grilled chicken &amp; light salsa</td>
+                            <td>3–4 Medjool dates with a pinch of sea salt</td>
+                        </tr>
+                        <tr>
+                            <td>Friday</td>
+                            <td>HIIT / Conditioning</td>
+                            <td>¾ cup Greek yogurt with ½ banana &amp; 2 tbsp granola</td>
+                            <td>1 slice white toast with 1 tbsp fruit jam</td>
+                        </tr>
+                        <tr>
+                            <td>Saturday</td>
+                            <td>Long Endurance / Sports</td>
+                            <td>1 plain bagel with 1 tbsp peanut butter &amp; sliced banana</td>
+                            <td>½ cup dried mango or raisins</td>
+                        </tr>
+                        <tr>
+                            <td>Sunday</td>
+                            <td>Active Recovery / Mobility</td>
+                            <td>1 apple sliced with 15g cheddar cheese or almonds</td>
+                            <td>Herbal tea + 1 small mandarin orange</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Sample 1-Day Schedule -->
+        <section class="plan plan-3">
+            <h2>Sample 1-Day Pre-Workout Nutrition Schedule</h2>
+            <p class="plan-desc">Depending on when you train, plug one of these targeted snacks into your regular daily meal plan:</p>
+            <div class="table-wrap">
+                <table class="snack-schedule">
+                    <thead>
+                        <tr>
+                            <th>Workout</th>
+                            <th>Time</th>
+                            <th>Snack &amp; Timing</th>
+                            <th>Calories</th>
+                            <th>Carbs</th>
+                            <th>Protein</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Early Morning Workout</td>
+                            <td>6:30 AM</td>
+                            <td><strong>Quick Digesting (20 mins prior)</strong><br>1 medium ripe banana with 1 teaspoon honey and a glass of water.</td>
+                            <td>~130 kcal</td>
+                            <td>32g</td>
+                            <td>1g</td>
+                        </tr>
+                        <tr>
+                            <td>Midday Lunchtime Workout</td>
+                            <td>12:30 PM</td>
+                            <td><strong>Balanced Fuel (75 mins prior)</strong><br>2 slices whole-grain toast topped with 80g sliced turkey breast and mustard.</td>
+                            <td>~270 kcal</td>
+                            <td>30g</td>
+                            <td>22g</td>
+                        </tr>
+                        <tr>
+                            <td>Afternoon Strength Session</td>
+                            <td>5:30 PM</td>
+                            <td><strong>Sustained Energy (90 mins prior)</strong><br>¾ cup non-fat Greek yogurt mixed with ½ cup oats and ½ cup sliced strawberries.</td>
+                            <td>~310 kcal</td>
+                            <td>44g</td>
+                            <td>21g</td>
+                        </tr>
+                        <tr>
+                            <td>Evening Cardio / HIIT</td>
+                            <td>7:30 PM</td>
+                            <td><strong>Light Boost (30 mins prior)</strong><br>2 plain rice cakes spread with 1 tablespoon jam and ½ scoop whey isolate shaken in water.</td>
+                            <td>~190 kcal</td>
+                            <td>28g</td>
+                            <td>14g</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Practical Notes -->
+        <section class="plan plan-4">
+            <h2>Practical Execution &amp; Hydration Notes</h2>
+            <div class="table-wrap">
+                <table class="habits">
+                    <thead>
+                        <tr>
+                            <th>Topic</th>
+                            <th>What to Do</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Pre-workout hydration</td>
+                            <td>Drink 400–500 ml of water 1–2 hours before exercising; add a pinch of salt or electrolytes if training in hot weather or sweating heavily.</td>
+                        </tr>
+                        <tr>
+                            <td>Smart swaps</td>
+                            <td>If dairy causes bloating before exercise, swap Greek yogurt or whey for lactose-free yogurt, soy milk, or pea-rice protein isolate.</td>
+                        </tr>
+                        <tr>
+                            <td>Caffeine timing</td>
+                            <td>If using coffee or pre-workout caffeine, consume it 30–45 minutes before training, and avoid caffeine within 6–8 hours of bedtime to protect sleep recovery.</td>
+                        </tr>
+                        <tr>
+                            <td>Safety considerations</td>
+                            <td>Never train fasted to the point of dizziness or lightheadedness; individuals with diabetes or blood sugar regulation conditions should monitor glucose levels before and after exercise.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <a href="services.html" class="back-link">← Go back to services</a>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Beginner Full-Body Routine | Forme &amp; Flow</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+          * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f4f9f6;
+            color: #1f2d2a;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #1f7a5c;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .nav-logo {
+            height: 90px;
+            border-radius: 16px;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        nav a {
+            display: block;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: background 0.2s;
+        }
+
+        nav a:hover {
+            background: #c7c0e0;
+            color: #1f2d2a;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 32px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            color: #1f7a5c;
+            font-size: 2.4rem;
+            margin-bottom: 20px;
+        }
+        .about-page {
+            position: relative;
+            overflow-x: hidden;
+            background-color: #f4f8f5;
+            background-image: radial-gradient(rgba(31, 122, 92, 0.12) 1.5px, transparent 1.5px);
+            background-size: 28px 28px;
+        }
+
+        .about-page::before,
+        .about-page::after {
+            content: "";
+            position: fixed;
+            border-radius: 50%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .about-page::before {
+            width: 420px;
+            height: 420px;
+            background: rgba(31, 122, 92, 0.10);
+            top: 120px;
+            left: -140px;
+        }
+
+        .about-page::after {
+            width: 360px;
+            height: 360px;
+            background: rgba(74, 156, 166, 0.12);
+            bottom: 40px;
+            right: -120px;
+        }
+
+        .workout {
+            margin-bottom: 36px;
+        }
+
+        .workout-a {
+            --accent: #1f7a5c;
+            --soft: #e8f4ee;
+        }
+
+        .workout-b {
+            --accent: #590b75;
+            --soft: #f3e6fa;
+        }
+
+        .workout h2 {
+            font-size: 1.5rem;
+            margin: 40px 0 14px;
+            padding-left: 14px;
+            border-left: 6px solid var(--accent);
+            color: var(--accent);
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            border-radius: 14px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+        }
+
+        table {
+            width: 100%;
+            min-width: 640px;
+            border-collapse: collapse;
+            background: #ffffff;
+        }
+
+        th {
+            background: var(--accent);
+            color: #ffffff;
+            text-align: left;
+            padding: 14px 16px;
+            font-size: 0.95rem;
+            letter-spacing: 0.03em;
+        }
+
+        td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #e6ece9;
+            vertical-align: top;
+            line-height: 1.6;
+        }
+
+        tbody tr:nth-child(even) {
+            background: var(--soft);
+        }
+
+        tbody tr:hover {
+            background: #fff6d6;
+        }
+
+        td:first-child {
+            font-weight: 700;
+            color: var(--accent);
+            min-width: 170px;
+        }
+
+        td:nth-child(2) {
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        td:nth-child(3),
+        td:nth-child(4) {
+            white-space: nowrap;
+            color: #4a5a55;
+        }
+
+        td:nth-child(5) {
+            color: #33423d;
+        }
+
+        .back-link {
+            display: inline-block;
+            background: #1f7a5c;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 12px 24px;
+            border-radius: 999px;
+            margin: 10px 0 40px;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .back-link:hover,
+        .back-link:focus-visible {
+            background: #4f9ea8;
+            color: #ffffff;
+            outline: none;
+        }
+</style>
+</head>
+<body class="about-page">
+     <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home Page</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="purchase.html">Purchase</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </nav>
+         <img src="logo.jpg" alt="Forme &amp; Flow logo" class="nav-logo">
+    </header>
+
+    <main>
+    <h1>Beginner Full-Body Routine</h1>
+     <section class="workout workout-a">
+<h2>Workout A</h2>
+
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Exercise</th>
+                <th>Sets x Reps</th>
+                <th>Rest</th>
+                <th>Effort (RPE)</th>
+                <th>Setup & Form Cues</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Goblet Squat</td>
+                <td>3 x 8–12</td>
+                <td>90 sec</td>
+                <td>RPE 7–8</td>
+                <td>Feet shoulder-width apart, toes slightly...</td>
+            </tr>
+            <tr>
+                <td>Dumbbell Bench Press</td>
+                <td>3 x 8–12</td>
+                <td>90 sec</td>
+                <td>RPE 7–8</td>
+                <td>Plant feet flat, squeeze shoulder blades...</td>
+            </tr>
+            <tr>
+                <td>Lat Pulldown</td>
+                <td>3 x 10–12</td>
+                <td>60–90 sec</td>
+                <td>RPE 7–8</td>
+                <td>Grip slightly wider than shoulders. P...</td>
+            </tr>
+            <tr>
+                <td>Romanian Deadlift (Dumbbell)</td>
+                <td>3 x 10–12</td>
+                <td>90 sec</td>
+                <td>RPE 7–8</td>
+                <td>Hinge hips straight back with a slight kn...</td>
+            </tr>
+            <tr>
+                <td>Plank</td>
+                <td>3 x 30–45 sec</td>
+                <td>60 sec</td>
+                <td>RPE 8</td>
+                <td>Elbows directly under shoulders, glut...</td>
+            </tr>
+        </tbody>
+    </table>
+    </div>
+    </section>
+
+ <section class="workout workout-b">
+<h2>Workout B</h2>
+
+<div class="table-wrap">
+<table>
+        <thead>
+            <tr>
+                <th>Exercise</th>
+                <th>Sets × Reps</th>
+                <th>Rest</th>
+                <th>Effort (RPE)</th>
+                <th>Setup & Form Cues</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Leg Press</td>
+                <td>3 × 10–12</td>
+                <td>90 sec</td>
+                <td>RPE 7–8</td>
+                <td>Place feet hip-width apart mid-sled. Lower until knees reach 90 degrees without lifting lower back.</td>
+            </tr>
+            <tr>
+                <td>Seated Dumbbell Shoulder Press</td>
+                <td>3 × 8–12</td>
+                <td>90 sec</td>
+                <td>RPE 7–8</td>
+                <td>Keep core tight and back against the pad. Press weights overhead until arms are straight without shrugging.</td>
+            </tr>
+            <tr>
+                <td>Seated Cable Row</td>
+                <td>3 × 10–12</td>
+                <td>60–90 sec</td>
+                <td>RPE 7–8</td>
+                <td>Sit tall with chest up. Pull the handle to your lower ribs, squeezing your shoulder blades together.</td>
+            </tr>
+            <tr>
+                <td>Lying Leg Curl</td>
+                <td>3 × 10–12</td>
+                <td>60 sec</td>
+                <td>RPE 7–8</td>
+                <td>Align knees with the machine's pivot point. Curl heels toward glutes smoothly without lifting hips.</td>
+            </tr>
+            <tr>
+                <td>Dumbbell Bicep Curl</td>
+                <td>2 × 12–15</td>
+                <td>60 sec</td>
+                <td>RPE 8</td>
+                <td>Keep elbows pinned to your sides and curl weights up without swinging your torso.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+</section>
+
+    <a href="services.html" class="back-link">← Go back to services.</a>
+    </main>
+</body>
+</html>

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+     <meta charset="UTF-8">
+     <title>Forme & Flow - About Us</title>
+     <link rel="stylesheet" href="style.css">
+     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        * {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f4f9f6;
+    color: #1f2d2a;
+    line-height: 1.7;
+}
+
+header {
+    background: #1f7a5c;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nav-logo {
+    height: 90px;
+    border-radius: 16px;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+nav a {
+    display: block;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 20px;
+    transition: background 0.2s;
+}
+
+nav a:hover {
+    background: #c7c0e0;
+    color: #1f2d2a;
+}
+
+main {
+    max-width: 900px;
+    margin: 32px auto;
+    padding: 0 20px;
+}
+
+h1 {
+    color: #1f7a5c;
+    font-size: 2.4rem;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 1.1rem;
+    background: #ffffff;
+    padding: 16px 20px;
+    border-left: 5px solid #529ea5;
+    border-radius: 8px;
+    margin: 16px 0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+p strong {
+    color: #1f7a5c;
+}
+
+.about-img {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    margin: 24px auto;
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+.about-subtitle {
+  color: #1f7a5c;
+  font-size: 1.6rem;
+  margin: 40px 0 16px;
+}
+
+
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 20px;
+}
+.about-stat {
+  background: #fff;
+  border-left: 5px solid #4a9ca6;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  padding: 20px 16px;
+  text-align: center;
+}
+.about-stat strong {
+  display: block;
+  color: #1f7a5c;
+  font-size: 1.8rem;
+}
+.about-stat span {
+  font-size: 0.95rem;
+  color: #444;
+}
+
+.about-values {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.about-value {
+  background: #fff;
+  border-left: 5px solid #4a9ca6;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  padding: 20px;
+}
+.about-value h3 {
+  color: #1f7a5c;
+  margin: 0 0 8px;
+}
+.about-value p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.about-timeline {
+  border-left: 3px solid #4a9ca6;
+  margin-left: 8px;
+  padding-left: 24px;
+}
+.about-step {
+  position: relative;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  padding: 16px 20px;
+  margin-bottom: 16px;
+}
+.about-step-dot {
+  position: absolute;
+  left: -34px;
+  top: 22px;
+  width: 14px;
+  height: 14px;
+  background: #1f7a5c;
+  border: 3px solid #f4f8f5;
+  border-radius: 50%;
+}
+.about-step h3 {
+  color: #1f7a5c;
+  margin: 0 0 6px;
+}
+.about-step p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.about-cta {
+  background: #1f7a5c;
+  color: #fff;
+  border-radius: 12px;
+  text-align: center;
+  padding: 32px 20px;
+  margin: 40px 0 20px;
+}
+.about-cta h3 {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+}
+.about-cta p {
+  margin: 0 0 18px;
+}
+.about-cta-btn {
+  display: inline-block;
+  background: #2ae782;
+  color: #1f7a5c;
+  font-weight: bold;
+  text-decoration: none;
+  padding: 10px 24px;
+  border-radius: 999px;
+}
+.about-cta-btn:hover {
+  background: #bfcbea;
+}
+
+@media (max-width: 700px) {
+  .about-stats { grid-template-columns: repeat(2, 1fr); }
+  .about-values { grid-template-columns: 1fr; }
+}
+.about-page {
+  position: relative;
+  overflow-x: hidden;
+}
+.about-page::before,
+.about-page::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  z-index: -1;
+  pointer-events: none;
+}
+.about-page::before {
+  width: 420px;
+  height: 420px;
+  background: rgba(31, 122, 92, 0.10);
+  top: 120px;
+  left: -140px;
+}
+.about-page::after {
+  width: 360px;
+  height: 360px;
+  background: rgba(74, 156, 166, 0.12);
+  bottom: 40px;
+  right: -120px;
+}
+.about-page {
+  background-color: #f4f8f5;
+  background-image: radial-gradient(rgba(31, 122, 92, 0.12) 1.5px, transparent 1.5px);
+  background-size: 28px 28px;
+}
+.cta-image {
+  width: 100%;
+  max-width: 800px;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(31, 122, 90, 0.18);
+  display: block;
+  margin: 30px auto 0;
+}
+    </style>
+</head>
+<body>
+<body class="about-page">
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home Page</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="purchase.html">Purchase</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </nav>
+         <img src="logo.jpg" alt="Forme & Flow logo" class="nav-logo">
+    </header>
+
+    <main>
+        <h1>About Us</h1>
+
+        <p>Who are we to show you your way in sports and a more active life? You are right to ask that! So here is your answer:</p>
+        <p><strong>We are Lucy Martin and Lily Scott. We are the founders of Forme & Flow, dedicated to helping you live a more active and fulfilling life.</strong></p>
+
+        <p>I'm Lucy Martin, a former national swimmer. My whole life has been about swimming, so naturally, my life includes the gym. I'm here to help you with that. Now I want to show that having an active life doesn't have to be boring.</p>
+
+        <p>I'm Lily Scott. I'm a sports dietician. My goal is to help people who are struggling with diets or just being healthy. With Lucy, we can create a gym and a diet program that can make you feel better without feeling bored.</p>
+
+         <img src="designer.png" alt="Lucy Martin and Lily Scott" class="about-img">
+        
+<section class="about-stats">
+  <div class="about-stat">
+    <strong>2026</strong>
+    <span>Year founded</span>
+  </div>
+  <div class="about-stat">
+    <strong>4+</strong>
+    <span>Ready-made workout programs</span>
+  </div>
+  <div class="about-stat">
+    <strong>2</strong>
+    <span>Expert founders</span>
+  </div>
+  <div class="about-stat">
+    <strong>100%</strong>
+    <span>Boredom-free movement</span>
+  </div>
+</section>
+
+<h2 class="about-subtitle">Our Values</h2>
+<section class="about-values">
+  <div class="about-value">
+    <h3>Simple Habits</h3>
+    <p>Big changes start with small, sustainable steps. We offer routines you can actually follow instead of complicated programs.</p>
+  </div>
+  <div class="about-value">
+    <h3>Balanced Nutrition</h3>
+    <p>No strict bans. With our sports dietitian's knowledge, we create plans that fit your body and your lifestyle.</p>
+  </div>
+  <div class="about-value">
+    <h3>Joyful Movement</h3>
+    <p>An active life doesn't have to be boring. We want to make movement the best part of your day, not a chore.</p>
+  </div>
+</section>
+
+<h2 class="about-subtitle">Our Story</h2>
+<section class="about-timeline">
+  <div class="about-step">
+    <span class="about-step-dot"></span>
+    <div class="about-step-text">
+      <h3>The Meeting</h3>
+      <p>Lucy's sports experience and Lily's nutrition expertise came together.</p>
+    </div>
+  </div>
+  <div class="about-step">
+    <span class="about-step-dot"></span>
+    <div class="about-step-text">
+      <h3>The Idea</h3>
+      <p>We imagined a single place where people could get support for both exercise and nutrition.</p>
+    </div>
+  </div>
+  <div class="about-step">
+    <span class="about-step-dot"></span>
+    <div class="about-step-text">
+      <h3>Forme &amp; Flow</h3>
+      <p>In 2026, we launched our programs and started our journey.</p>
+    </div>
+  </div>
+</section>
+
+<section class="about-cta">
+  <h3>Ready to get started?</h3>
+  <p>Browse our services to find the program that fits you best.</p>
+  <a href="services.html" class="about-cta-btn">View Services</a>
+</section>
+        
+        <img src="toplu foto.png" alt="Lucy Martin and Lily Scott" class="about-img">
+        
+    </main>
+    </body>
+    </html>

@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>3-Day Strength &amp; Tone | Forme &amp; Flow</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ===== BASE (same as services.html) ===== */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f4f9f6;
+            color: #1f2d2a;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #1f7a5c;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .nav-logo {
+            height: 90px;
+            border-radius: 16px;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        nav a {
+            display: block;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: background 0.2s;
+        }
+
+        nav a:hover {
+            background: #c7c0e0;
+            color: #1f2d2a;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 32px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            color: #1f7a5c;
+            font-size: 2.4rem;
+            margin-bottom: 20px;
+        }
+
+      
+        .about-page {
+            position: relative;
+            overflow-x: hidden;
+            background-color: #f4f8f5;
+            background-image: radial-gradient(rgba(31, 122, 92, 0.12) 1.5px, transparent 1.5px);
+            background-size: 28px 28px;
+        }
+
+        .about-page::before,
+        .about-page::after {
+            content: "";
+            position: fixed;
+            border-radius: 50%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .about-page::before {
+            width: 420px;
+            height: 420px;
+            background: rgba(31, 122, 92, 0.10);
+            top: 120px;
+            left: -140px;
+        }
+
+        .about-page::after {
+            width: 360px;
+            height: 360px;
+            background: rgba(74, 156, 166, 0.12);
+            bottom: 40px;
+            right: -120px;
+        }
+
+        .workout {
+            margin-bottom: 36px;
+        }
+
+        .day-1 {
+            --accent: #1f7a5c;
+            --soft: #e8f4ee;
+        }
+
+        .day-2 {
+            --accent: #590b75;
+            --soft: #f3e6fa;
+        }
+
+        .day-3 {
+            --accent: #2f6fad;
+            --soft: #e6eff9;
+        }
+
+        .workout h2 {
+            font-size: 1.5rem;
+            margin: 40px 0 14px;
+            padding-left: 14px;
+            border-left: 6px solid var(--accent);
+            color: var(--accent);
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            border-radius: 14px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+        }
+
+        table {
+            width: 100%;
+            min-width: 640px;
+            border-collapse: collapse;
+            background: #ffffff;
+        }
+
+        th {
+            background: var(--accent);
+            color: #ffffff;
+            text-align: left;
+            padding: 14px 16px;
+            font-size: 0.95rem;
+            letter-spacing: 0.03em;
+        }
+
+        td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #e6ece9;
+            vertical-align: top;
+            line-height: 1.6;
+        }
+
+        tbody tr:nth-child(even) {
+            background: var(--soft);
+        }
+
+        tbody tr:hover {
+            background: #fff6d6;
+        }
+
+        td:first-child {
+            font-weight: 700;
+            color: var(--accent);
+            min-width: 170px;
+        }
+
+        td:nth-child(2) {
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        td:nth-child(3) {
+            white-space: nowrap;
+            color: #4a5a55;
+        }
+
+        td:nth-child(4) {
+            color: #33423d;
+        }
+
+        /* ===== BACK BUTTON ===== */
+        .back-link {
+            display: inline-block;
+            background: #1f7a5c;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 12px 24px;
+            border-radius: 999px;
+            margin: 10px 0 40px;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .back-link:hover,
+        .back-link:focus-visible {
+            background: #4f9ea8;
+            color: #ffffff;
+            outline: none;
+        }
+    </style>
+</head>
+<body class="about-page">
+
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home Page</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="purchase.html">Purchase</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </nav>
+
+        <img src="logo.jpg" alt="Forme &amp; Flow logo" class="nav-logo">
+    </header>
+
+    <main>
+        <h1>3-Day Strength &amp; Tone</h1>
+
+        <section class="workout day-1">
+            <h2>Day 1: Lower Body Focus &amp; Push</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Exercise</th>
+                            <th>Sets × Reps</th>
+                            <th>Rest</th>
+                            <th>Setup &amp; Form Cues</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Goblet Squats</td>
+                            <td>3 × 10–12</td>
+                            <td>90 sec</td>
+                            <td>Hold a dumbbell at chest height, keep chest proud, and sit hips back until thighs are parallel to the floor.</td>
+                        </tr>
+                        <tr>
+                            <td>Dumbbell Bench Press</td>
+                            <td>3 × 10–12</td>
+                            <td>90 sec</td>
+                            <td>Plant feet flat, retract shoulder blades into the bench, and press weights up without locking elbows.</td>
+                        </tr>
+                        <tr>
+                            <td>Romanian Deadlifts (RDLs)</td>
+                            <td>3 × 10–12</td>
+                            <td>90 sec</td>
+                            <td>Keep a slight bend in your knees, hinge at the hips while keeping your spine neutral, and lower weights to mid-shin.</td>
+                        </tr>
+                        <tr>
+                            <td>Seated Dumbbell Shoulder Press</td>
+                            <td>3 × 10–12</td>
+                            <td>60 sec</td>
+                            <td>Brace your core against the backrest and press dumbbells overhead in a slight arc until biceps align with ears.</td>
+                        </tr>
+                        <tr>
+                            <td>Plank</td>
+                            <td>3 × 30–45 sec</td>
+                            <td>45 sec</td>
+                            <td>Stack elbows directly under shoulders, squeeze glutes, and keep a straight line from head to heels.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="workout day-2">
+            <h2>Day 2: Upper Body Pull &amp; Glute Focus</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Exercise</th>
+                            <th>Sets × Reps</th>
+                            <th>Rest</th>
+                            <th>Setup &amp; Form Cues</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Lat Pulldowns (or Assisted Pull-ups)</td>
+                            <td>3 × 10–12</td>
+                            <td>90 sec</td>
+                            <td>Grip slightly wider than shoulder-width, lean back slightly, and pull the bar to your upper chest by driving elbows down.</td>
+                        </tr>
+                        <tr>
+                            <td>Dumbbell Walking Lunges</td>
+                            <td>3 × 10 per leg</td>
+                            <td>90 sec</td>
+                            <td>Step forward into a 90-degree angle with both knees, keeping your torso upright and pushing through your front heel.</td>
+                        </tr>
+                        <tr>
+                            <td>Single-Arm Dumbbell Row</td>
+                            <td>3 × 10–12 per arm</td>
+                            <td>60 sec</td>
+                            <td>Brace one hand and knee on a bench, keep back flat, and pull the weight toward your hip pocket.</td>
+                        </tr>
+                        <tr>
+                            <td>Glute Bridges (or Hip Thrusts)</td>
+                            <td>3 × 12–15</td>
+                            <td>60 sec</td>
+                            <td>Keep chin tucked, drive through your heels to lift hips, and squeeze glutes hard at the top without arching your lower back.</td>
+                        </tr>
+                        <tr>
+                            <td>Dead Bugs</td>
+                            <td>3 × 10 per side</td>
+                            <td>45 sec</td>
+                            <td>Press your lower back firmly into the floor while slowly extending opposite arm and leg.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="workout day-3">
+            <h2>Day 3: Full-Body Sculpt &amp; Conditioning</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Exercise</th>
+                            <th>Sets × Reps</th>
+                            <th>Rest</th>
+                            <th>Setup &amp; Form Cues</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Leg Press (or Weighted Step-Ups)</td>
+                            <td>3 × 12–15</td>
+                            <td>90 sec</td>
+                            <td>Place feet shoulder-width apart on the platform and lower the weight smoothly without letting your lower back lift off the pad.</td>
+                        </tr>
+                        <tr>
+                            <td>Incline Dumbbell Press</td>
+                            <td>3 × 10–12</td>
+                            <td>90 sec</td>
+                            <td>Set bench to a 30-degree angle, keep wrists straight, and lower dumbbells toward your upper chest.</td>
+                        </tr>
+                        <tr>
+                            <td>Seated Cable Rows</td>
+                            <td>3 × 12–15</td>
+                            <td>60 sec</td>
+                            <td>Sit tall with knees slightly bent, pull the handle to your ribcage, and squeeze your shoulder blades together.</td>
+                        </tr>
+                        <tr>
+                            <td>Dumbbell Lateral Raises</td>
+                            <td>3 × 12–15</td>
+                            <td>60 sec</td>
+                            <td>Maintain a slight elbow bend and raise weights out to your sides until arms are parallel to the floor.</td>
+                        </tr>
+                        <tr>
+                            <td>Russian Twists (or Cable Woodchoppers)</td>
+                            <td>3 × 12 per side</td>
+                            <td>45 sec</td>
+                            <td>Keep your chest lifted and rotate from your ribcage rather than just swinging your arms.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <a href="services.html" class="back-link">← Go back to services</a>
+    </main>
+
+</body>
+</html>

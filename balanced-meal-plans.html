@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Balanced Daily Meal Plans | Forme &amp; Flow</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ===== BASE (same as services.html) ===== */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f4f9f6;
+            color: #1f2d2a;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #1f7a5c;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .nav-logo {
+            height: 90px;
+            border-radius: 16px;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        nav a {
+            display: block;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: background 0.2s;
+        }
+
+        nav a:hover {
+            background: #c7c0e0;
+            color: #1f2d2a;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 32px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            color: #1f7a5c;
+            font-size: 2.4rem;
+            margin-bottom: 20px;
+        }
+
+        /* ===== BACKGROUND (dots + soft circles, same as services.html) ===== */
+        .about-page {
+            position: relative;
+            overflow-x: hidden;
+            background-color: #f4f8f5;
+            background-image: radial-gradient(rgba(31, 122, 92, 0.12) 1.5px, transparent 1.5px);
+            background-size: 28px 28px;
+        }
+
+        .about-page::before,
+        .about-page::after {
+            content: "";
+            position: fixed;
+            border-radius: 50%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .about-page::before {
+            width: 420px;
+            height: 420px;
+            background: rgba(31, 122, 92, 0.10);
+            top: 120px;
+            left: -140px;
+        }
+
+        .about-page::after {
+            width: 360px;
+            height: 360px;
+            background: rgba(74, 156, 166, 0.12);
+            bottom: 40px;
+            right: -120px;
+        }
+
+        /* ===== SECTIONS ===== */
+        .plan {
+            margin-bottom: 36px;
+        }
+
+        .plan-green {
+            --accent: #1f7a5c;
+            --soft: #e8f4ee;
+        }
+
+        .plan-blue {
+            --accent: #2f6fb0;
+            --soft: #e8f4ee;
+        }
+
+        .plan h2 {
+            font-size: 1.5rem;
+            margin: 40px 0 14px;
+            padding-left: 14px;
+            border-left: 6px solid var(--accent);
+            color: var(--accent);
+        }
+
+        .plan-desc {
+            margin: 0 0 16px;
+            color: #4a5a52;
+            font-size: 1.05rem;
+        }
+
+        /* ===== TABLES ===== */
+        .table-wrap {
+            overflow-x: auto;
+            border-radius: 14px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+        }
+
+        table {
+            width: 100%;
+            min-width: 640px;
+            border-collapse: collapse;
+            background: #ffffff;
+        }
+
+        th {
+            background: var(--accent);
+            color: #ffffff;
+            text-align: left;
+            padding: 14px 16px;
+            font-size: 0.95rem;
+            letter-spacing: 0.03em;
+        }
+
+        td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #e6ece9;
+            vertical-align: top;
+            line-height: 1.6;
+        }
+
+        tbody tr:nth-child(even) {
+            background: var(--soft);
+        }
+
+        tbody tr:hover {
+            background: #fff6d6;
+        }
+
+        td:first-child {
+            font-weight: 700;
+            color: var(--accent);
+            min-width: 170px;
+        }
+
+        /* Weekly meal plan: Day | Breakfast | Lunch | Dinner */
+        .meal-plan td:first-child {
+            min-width: 110px;
+        }
+
+        .meal-plan td:nth-child(2),
+        .meal-plan td:nth-child(3),
+        .meal-plan td:nth-child(4) {
+            font-weight: 400;
+            color: #33423d;
+        }
+
+        /* Details: Meal | Time | Dish & Ingredients | Calories | Protein */
+        .meal-details td:nth-child(2) {
+            white-space: nowrap;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .meal-details td:nth-child(3) {
+            font-weight: 400;
+            color: #33423d;
+            min-width: 260px;
+        }
+
+        .meal-details td:nth-child(3) strong {
+            color: var(--accent);
+        }
+
+        .meal-details td:nth-child(4),
+        .meal-details td:nth-child(5) {
+            white-space: nowrap;
+            font-weight: 700;
+            color: #2f6fb0;
+        }
+
+        /* ===== NUTRITION STRIP ===== */
+        .nutrition-strip {
+            display: flex;
+            flex-wrap: wrap;
+            background: #1f7a5c;
+            color: #ffffff;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+            margin-top: 24px;
+        }
+
+        .nutrition-strip div {
+            flex: 1 1 160px;
+            padding: 16px 20px;
+            text-align: center;
+            border-right: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .nutrition-strip div:last-child {
+            border-right: none;
+        }
+
+        .nutrition-strip span {
+            display: block;
+            font-size: 0.85rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .nutrition-strip strong {
+            font-size: 1.5rem;
+        }
+
+        /* ===== BACK BUTTON ===== */
+        .back-link {
+            display: inline-block;
+            background: #1f7a5c;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 12px 24px;
+            border-radius: 999px;
+            margin: 10px 0 40px;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .back-link:hover,
+        .back-link:focus-visible {
+            background: #4f9ea8;
+            color: #ffffff;
+            outline: none;
+        }
+    </style>
+</head>
+<body class="about-page">
+
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home Page</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="purchase.html">Purchase</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </nav>
+
+        <img src="logo.jpg" alt="Forme &amp; Flow logo" class="nav-logo">
+    </header>
+
+    <main>
+        <h1>Balanced Daily Meal Plans</h1>
+
+        <section class="plan plan-green">
+            <h2>Weekly Meal Plan</h2>
+            <div class="table-wrap">
+                <table class="meal-plan">
+                    <thead>
+                        <tr>
+                            <th>Day</th>
+                            <th>Breakfast</th>
+                            <th>Lunch</th>
+                            <th>Dinner</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Monday</td>
+                            <td>Greek yogurt with berries &amp; chia seeds</td>
+                            <td>Grilled chicken &amp; quinoa salad bowl</td>
+                            <td>Baked salmon, sweet potato &amp; broccoli</td>
+                        </tr>
+                        <tr>
+                            <td>Tuesday</td>
+                            <td>Eggs &amp; avocado on whole-grain toast</td>
+                            <td>Red lentil soup &amp; mixed green salad</td>
+                            <td>Turkey meatballs with whole-wheat pasta</td>
+                        </tr>
+                        <tr>
+                            <td>Wednesday</td>
+                            <td>Oatmeal with banana &amp; almond butter</td>
+                            <td>Whole-grain tuna &amp; greens wrap</td>
+                            <td>Chicken &amp; mixed vegetable stir-fry</td>
+                        </tr>
+                        <tr>
+                            <td>Thursday</td>
+                            <td>Spinach &amp; feta omelet with toast</td>
+                            <td>Chickpea, cucumber &amp; quinoa salad</td>
+                            <td>Baked white fish &amp; roasted asparagus</td>
+                        </tr>
+                        <tr>
+                            <td>Friday</td>
+                            <td>Overnight oats with walnuts &amp; apple</td>
+                            <td>Grilled chicken &amp; roasted veggie plate</td>
+                            <td>Tofu &amp; broccoli stir-fry with brown rice</td>
+                        </tr>
+                        <tr>
+                            <td>Saturday</td>
+                            <td>Cottage cheese with sliced peaches &amp; nuts</td>
+                            <td>Turkey, hummus &amp; avocado sandwich</td>
+                            <td>Chickpea &amp; spinach curry with brown rice</td>
+                        </tr>
+                        <tr>
+                            <td>Sunday</td>
+                            <td>Scrambled eggs with sautéed mushrooms</td>
+                            <td>Salmon &amp; avocado green salad</td>
+                            <td>Roast chicken with root vegetables</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Details -->
+        <section class="plan plan-blue">
+            <h2>Details</h2>
+            <p class="plan-desc">This sample schedule provides steady blood sugar control, roughly 115g protein, and 30g+ of dietary fiber.</p>
+            <div class="table-wrap">
+                <table class="meal-details">
+                    <thead>
+                        <tr>
+                            <th>Meal</th>
+                            <th>Time</th>
+                            <th>Dish &amp; Ingredients</th>
+                            <th>Calories</th>
+                            <th>Protein</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Breakfast</td>
+                            <td>8:00 AM</td>
+                            <td><strong>Savory Egg &amp; Avocado Toast</strong><br>Two scrambled or poached eggs on 1–2 slices of whole-grain toast with ¼ mashed avocado, sliced tomatoes, and a side of fresh berries.</td>
+                            <td>~450 kcal</td>
+                            <td>22g</td>
+                        </tr>
+                        <tr>
+                            <td>Morning Snack</td>
+                            <td>11:00 AM</td>
+                            <td><strong>Greek Yogurt Bowl</strong><br>1 cup plain Greek yogurt topped with 1 tablespoon of chia seeds and a small handful of walnuts.</td>
+                            <td>~250 kcal</td>
+                            <td>20g</td>
+                        </tr>
+                        <tr>
+                            <td>Lunch</td>
+                            <td>1:30 PM</td>
+                            <td><strong>Mediterranean Chicken &amp; Quinoa Bowl</strong><br>120g grilled chicken breast served over ½ cup cooked quinoa with mixed greens, cucumbers, bell peppers, olives, and 1 tablespoon extra-virgin olive oil dressing.</td>
+                            <td>~550 kcal</td>
+                            <td>35g</td>
+                        </tr>
+                        <tr>
+                            <td>Afternoon Snack</td>
+                            <td>4:30 PM</td>
+                            <td><strong>Hummus &amp; Veggie Sticks</strong><br>⅓ cup hummus paired with sliced carrots, cucumber rounds, and a medium apple.</td>
+                            <td>~200 kcal</td>
+                            <td>6g</td>
+                        </tr>
+                        <tr>
+                            <td>Dinner</td>
+                            <td>7:30 PM</td>
+                            <td><strong>Baked Salmon &amp; Roasted Vegetables</strong><br>140g baked salmon fillet with 1 medium roasted sweet potato and a generous serving of steamed broccoli drizzled with lemon and olive oil.</td>
+                            <td>~550 kcal</td>
+                            <td>32g</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="nutrition-strip">
+                <div><span>Total Calories</span><strong>~2000 kcal</strong></div>
+                <div><span>Total Protein</span><strong>115g</strong></div>
+                <div><span>Dietary Fiber</span><strong>30g+</strong></div>
+            </div>
+        </section>
+
+        <a href="services.html" class="back-link">← Go back to services</a>
+    </main>
+
+</body>
+</html>

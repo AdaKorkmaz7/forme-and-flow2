@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>High-Protein Energy Recipes | Forme &amp; Flow</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ===== BASE (same as services.html) ===== */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f4f9f6;
+            color: #1f2d2a;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #1f7a5c;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .nav-logo {
+            height: 90px;
+            border-radius: 16px;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        nav a {
+            display: block;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: background 0.2s;
+        }
+
+        nav a:hover {
+            background: #c7c0e0;
+            color: #1f2d2a;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 32px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            color: #1f7a5c;
+            font-size: 2.4rem;
+            margin-bottom: 20px;
+        }
+
+        /* ===== BACKGROUND (dots + soft circles, same as services.html) ===== */
+        .about-page {
+            position: relative;
+            overflow-x: hidden;
+            background-color: #f4f8f5;
+            background-image: radial-gradient(rgba(31, 122, 92, 0.12) 1.5px, transparent 1.5px);
+            background-size: 28px 28px;
+        }
+
+        .about-page::before,
+        .about-page::after {
+            content: "";
+            position: fixed;
+            border-radius: 50%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .about-page::before {
+            width: 420px;
+            height: 420px;
+            background: rgba(31, 122, 92, 0.10);
+            top: 120px;
+            left: -140px;
+        }
+
+        .about-page::after {
+            width: 360px;
+            height: 360px;
+            background: rgba(74, 156, 166, 0.12);
+            bottom: 40px;
+            right: -120px;
+        }
+
+        /* ===== SECTIONS ===== */
+        .plan {
+            margin-bottom: 36px;
+        }
+
+        .plan-1 {
+            --accent: #1f7a5c;
+            --soft: #e8f4ee;
+        }
+
+        .plan-2 {
+            --accent: #590b75;
+            --soft: #f3e6fa;
+        }
+
+        .plan-3 {
+            --accent: #2f6fb0;
+            --soft: #e9f1fa;
+        }
+
+        .plan h2 {
+            font-size: 1.5rem;
+            margin: 40px 0 14px;
+            padding-left: 14px;
+            border-left: 6px solid var(--accent);
+            color: var(--accent);
+        }
+
+        /* ===== TABLES ===== */
+        .table-wrap {
+            overflow-x: auto;
+            border-radius: 14px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+        }
+
+        table {
+            width: 100%;
+            min-width: 640px;
+            border-collapse: collapse;
+            background: #ffffff;
+        }
+
+        th {
+            background: var(--accent);
+            color: #ffffff;
+            text-align: left;
+            padding: 14px 16px;
+            font-size: 0.95rem;
+            letter-spacing: 0.03em;
+        }
+
+        td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #e6ece9;
+            vertical-align: top;
+            line-height: 1.6;
+        }
+
+        tbody tr:nth-child(even) {
+            background: var(--soft);
+        }
+
+        tbody tr:hover {
+            background: #fff6d6;
+        }
+
+        td:first-child {
+            font-weight: 700;
+            color: var(--accent);
+            min-width: 170px;
+        }
+
+        /* Table 1 (three-col): Component | Target | Details */
+        .three-col td:nth-child(2) {
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .three-col td:nth-child(3) {
+            color: #33423d;
+        }
+
+        /* Table 2 (meal-plan): Day | Breakfast | Lunch | Dinner */
+        .meal-plan td:first-child {
+            min-width: 110px;
+        }
+
+        .meal-plan td:nth-child(2),
+        .meal-plan td:nth-child(3),
+        .meal-plan td:nth-child(4) {
+            font-weight: 400;
+            color: #33423d;
+        }
+
+        /* Table 3 (recipes): Recipe | Calories | Protein | Ingredients & Method */
+        .recipes td:nth-child(2),
+        .recipes td:nth-child(3) {
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .recipes td:nth-child(3) {
+            color: #1f2d2a;
+        }
+
+        .recipes td:nth-child(4) {
+            color: #33423d;
+        }
+
+        /* ===== BACK BUTTON ===== */
+        .back-link {
+            display: inline-block;
+            background: #1f7a5c;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 12px 24px;
+            border-radius: 999px;
+            margin: 10px 0 40px;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .back-link:hover,
+        .back-link:focus-visible {
+            background: #4f9ea8;
+            color: #ffffff;
+            outline: none;
+        }
+    </style>
+</head>
+<body class="about-page">
+
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home Page</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="purchase.html">Purchase</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </nav>
+
+        <img src="logo.jpg" alt="Forme &amp; Flow logo" class="nav-logo">
+    </header>
+
+    <main>
+        <h1>High-Protein Energy Recipes</h1>
+
+        <!-- Daily Structure -->
+        <section class="plan plan-1">
+            <h2>Daily Structure &amp; Macronutrient Targets</h2>
+            <div class="table-wrap">
+                <table class="three-col">
+                    <thead>
+                        <tr>
+                            <th>Component</th>
+                            <th>Target</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Protein anchor</td>
+                            <td>130–160g daily</td>
+                            <td>Distribute protein evenly across three main meals and two snacks to optimize muscle protein synthesis and satiety.</td>
+                        </tr>
+                        <tr>
+                            <td>Sustained energy carbs</td>
+                            <td>Low-glycemic carbs</td>
+                            <td>Pair every protein source with low-glycemic carbohydrates (oats, quinoa, sweet potatoes, legumes, or whole grains) for steady glucose release.</td>
+                        </tr>
+                        <tr>
+                            <td>Healthy fats</td>
+                            <td>Moderate amounts</td>
+                            <td>Include moderate amounts of omega-3s, nuts, seeds, and olive oil to support hormone production and prolonged fullness.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Weekly Meal Plan -->
+        <section class="plan plan-2">
+            <h2>Weekly High-Protein Meal Plan</h2>
+            <div class="table-wrap">
+                <table class="meal-plan">
+                    <thead>
+                        <tr>
+                            <th>Day</th>
+                            <th>Breakfast</th>
+                            <th>Lunch</th>
+                            <th>Dinner</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Monday</td>
+                            <td>Protein oat &amp; berry power bowl</td>
+                            <td>Lean beef &amp; black bean burrito bowl</td>
+                            <td>Herb-crusted chicken, quinoa &amp; asparagus</td>
+                        </tr>
+                        <tr>
+                            <td>Tuesday</td>
+                            <td>Egg white, spinach &amp; feta scramble</td>
+                            <td>Grilled turkey breast &amp; sweet potato mash</td>
+                            <td>Garlic butter shrimp with whole-wheat pasta</td>
+                        </tr>
+                        <tr>
+                            <td>Wednesday</td>
+                            <td>Greek yogurt parfait with hemp seeds &amp; granola</td>
+                            <td>Tuna &amp; white bean Mediterranean salad</td>
+                            <td>Baked salmon with buckwheat &amp; green beans</td>
+                        </tr>
+                        <tr>
+                            <td>Thursday</td>
+                            <td>Chocolate peanut butter energy shake</td>
+                            <td>Chicken shawarma bowl with bulgur &amp; hummus</td>
+                            <td>Lean steak stir-fry with broccoli &amp; brown rice</td>
+                        </tr>
+                        <tr>
+                            <td>Friday</td>
+                            <td>Cottage cheese pancakes with berries</td>
+                            <td>Lentil, grilled chicken &amp; roasted pepper bowl</td>
+                            <td>Baked cod with roasted baby potatoes &amp; peas</td>
+                        </tr>
+                        <tr>
+                            <td>Saturday</td>
+                            <td>Smoked salmon &amp; scrambled eggs on rye toast</td>
+                            <td>Tofu, edamame &amp; quinoa sesame bowl</td>
+                            <td>Turkey chili topped with Greek yogurt</td>
+                        </tr>
+                        <tr>
+                            <td>Sunday</td>
+                            <td>Protein French toast with Greek yogurt</td>
+                            <td>Grilled chicken Caesar wrap (whole-wheat)</td>
+                            <td>Bison or lean beef burger with sweet potato wedges</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Recipes -->
+        <section class="plan plan-3">
+            <h2>High-Protein Energy Recipes (Quick Prep)</h2>
+            <div class="table-wrap">
+                <table class="recipes">
+                    <thead>
+                        <tr>
+                            <th>Recipe</th>
+                            <th>Calories</th>
+                            <th>Protein</th>
+                            <th>Ingredients &amp; Method</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>5-Minute Chocolate Peanut Butter Energy Shake</td>
+                            <td>~430 kcal</td>
+                            <td>35g</td>
+                            <td>Blend 1 cup unsweetened soy or cow's milk, 1 scoop chocolate protein powder, 1 frozen banana, 1 tablespoon natural peanut butter, and 1 tablespoon chia seeds.</td>
+                        </tr>
+                        <tr>
+                            <td>Mediterranean Egg White &amp; Feta Scramble</td>
+                            <td>~380 kcal</td>
+                            <td>34g</td>
+                            <td>Whisk 2 whole eggs with ½ cup liquid egg whites; scramble with a handful of fresh spinach and 30g feta cheese, served alongside 1 slice sprouted-grain toast.</td>
+                        </tr>
+                        <tr>
+                            <td>No-Bake High-Protein Energy Bites (Makes 12 balls)</td>
+                            <td>~150 kcal per ball</td>
+                            <td>9g per ball</td>
+                            <td>Mix 1 cup rolled oats, ½ cup peanut butter, 2 scoops vanilla protein powder, ¼ cup honey, and 2 tablespoons ground flaxseed; roll into balls and chill.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <a href="services.html" class="back-link">← Go back to services</a>
+    </main>
+
+</body>
+</html>

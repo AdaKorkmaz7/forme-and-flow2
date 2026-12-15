@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+     <title>Forme & Flow - Home</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        * {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f4f9f6;
+    color: #1f2d2a;
+    line-height: 1.7;
+}
+
+header {
+    background: #1f7a5c;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nav-logo {
+    height: 90px;
+    border-radius: 16px;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+nav a {
+    display: block;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 20px;
+    transition: background 0.2s;
+}
+
+nav a:hover {
+   background: #c7c0e0;
+    color: #1f2d2a
+}
+
+main {
+    max-width: 900px;
+    margin: 32px auto;
+    padding: 0 20px;
+}
+
+h1 {
+    color: #1f7a5c;
+    font-size: 2.4rem;
+    margin-bottom: 20px;
+}
+
+.hero-img {
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+    margin-bottom: 24px;
+}
+
+p {
+    font-size: 1.1rem;
+    background: #ffffff;
+    padding: 16px 20px;
+    border-left: 5px solid #529ea5;
+    border-radius: 8px;
+    margin: 16px 0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+.about-page {
+  position: relative;
+  overflow-x: hidden;
+}
+.about-page::before,
+.about-page::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  z-index: -1;
+  pointer-events: none;
+}
+.about-page::before {
+  width: 420px;
+  height: 420px;
+  background: rgba(31, 122, 92, 0.10);
+  top: 120px;
+  left: -140px;
+}
+.about-page::after {
+  width: 360px;
+  height: 360px;
+  background: rgba(74, 156, 166, 0.12);
+  bottom: 40px;
+  right: -120px;
+}
+.about-page {
+  background-color: #f4f8f5;
+  background-image: radial-gradient(rgba(31, 122, 92, 0.12) 1.5px, transparent 1.5px);
+  background-size: 28px 28px;
+}
+    </style>
+    </head>
+<body class="about-page">
+        <header>
+            
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home Page</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="purchase.html">Purchases</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </nav>
+             <img src="logo.jpg" alt="Forme & Flow logo" class="nav-logo">
+        </header>
+
+        <main>
+            <h1>Welcome to Forme & Flow!</h1>
+            
+            <img src="image_89d9cfa4.jpg" alt="Active Life" class="hero-img">
+
+            <p>We are here to help you for an active life! Being scheduled is hard and we know that sometimes nothing goes according to plan. Let us help you stay on track and make the most of your day!</p>
+
+            <p>If you want to become more active and healthier, but wish to do so in a way that isn't boring or overly demanding, you've come to the right place.</p>
+
+            <p>With us, you can learn how to eat a balanced and proper diet, and how to train correctly.</p>
+
+            <p>If you were looking for those kind of things, well, you found your place!</p>
+        </main>
+    </body>
+    </html>

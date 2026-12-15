@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Flexible Calorie Tracking | Forme &amp; Flow</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ===== BASE (same as services.html) ===== */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f4f9f6;
+            color: #1f2d2a;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #1f7a5c;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .nav-logo {
+            height: 90px;
+            border-radius: 16px;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        nav a {
+            display: block;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: background 0.2s;
+        }
+
+        nav a:hover {
+            background: #c7c0e0;
+            color: #1f2d2a;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 32px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            color: #1f7a5c;
+            font-size: 2.4rem;
+            margin-bottom: 20px;
+        }
+
+        /* ===== BACKGROUND (dots + soft circles, same as services.html) ===== */
+        .about-page {
+            position: relative;
+            overflow-x: hidden;
+            background-color: #f4f8f5;
+            background-image: radial-gradient(rgba(31, 122, 92, 0.12) 1.5px, transparent 1.5px);
+            background-size: 28px 28px;
+        }
+
+        .about-page::before,
+        .about-page::after {
+            content: "";
+            position: fixed;
+            border-radius: 50%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .about-page::before {
+            width: 420px;
+            height: 420px;
+            background: rgba(31, 122, 92, 0.10);
+            top: 120px;
+            left: -140px;
+        }
+
+        .about-page::after {
+            width: 360px;
+            height: 360px;
+            background: rgba(74, 156, 166, 0.12);
+            bottom: 40px;
+            right: -120px;
+        }
+
+        /* ===== SECTIONS ===== */
+        .plan {
+            margin-bottom: 36px;
+        }
+
+        .plan-1 {
+            --accent: #1f7a5c;
+            --soft: #e8f4ee;
+        }
+
+        .plan-2 {
+            --accent: #590b75;
+            --soft: #f3e6fa;
+        }
+
+        .plan-3 {
+            --accent: #2f6fb0;
+            --soft: #e9f1fa;
+        }
+
+        .plan-4 {
+            --accent: #ac3a71;
+            --soft: #f9e6f6;
+        }
+
+        .plan h2 {
+            font-size: 1.5rem;
+            margin: 40px 0 14px;
+            padding-left: 14px;
+            border-left: 6px solid var(--accent);
+            color: var(--accent);
+        }
+
+        .plan-desc {
+            margin: 0 0 16px;
+            color: #4a5a52;
+            font-size: 1.05rem;
+        }
+
+        /* ===== TABLES ===== */
+        .table-wrap {
+            overflow-x: auto;
+            border-radius: 14px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+        }
+
+        table {
+            width: 100%;
+            min-width: 640px;
+            border-collapse: collapse;
+            background: #ffffff;
+        }
+
+        th {
+            background: var(--accent);
+            color: #ffffff;
+            text-align: left;
+            padding: 14px 16px;
+            font-size: 0.95rem;
+            letter-spacing: 0.03em;
+        }
+
+        td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #e6ece9;
+            vertical-align: top;
+            line-height: 1.6;
+        }
+
+        tbody tr:nth-child(even) {
+            background: var(--soft);
+        }
+
+        tbody tr:hover {
+            background: #fff6d6;
+        }
+
+        td:first-child {
+            font-weight: 700;
+            color: var(--accent);
+            min-width: 170px;
+        }
+
+        /* Table 1 (three-col): Principle | Target | Details */
+        .three-col td:nth-child(2) {
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .three-col td:nth-child(3) {
+            color: #33423d;
+        }
+
+        /* Table 2 (meal-plan): Day | Nutrient-Dense Meals | Flexible Allowance */
+        .meal-plan td:first-child {
+            min-width: 110px;
+        }
+
+        .meal-plan td:nth-child(2),
+        .meal-plan td:nth-child(3) {
+            font-weight: 400;
+            color: #33423d;
+        }
+
+        /* Table 3 (meal-details): Meal | Time | Dish & Ingredients | Calories | Protein */
+        .meal-details td:nth-child(2) {
+            white-space: nowrap;
+            font-weight: 700;
+            color: #4a5a55;
+        }
+
+        .meal-details td:nth-child(3) {
+            font-weight: 400;
+            color: #33423d;
+            min-width: 260px;
+        }
+
+        .meal-details td:nth-child(3) strong {
+            color: var(--accent);
+        }
+
+        .meal-details td:nth-child(4),
+        .meal-details td:nth-child(5) {
+            white-space: nowrap;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        /* Table 4 (habits): Habit | What to Do */
+        .habits td:nth-child(2) {
+            font-weight: 400;
+            color: #474656;
+        }
+
+        /* ===== BACK BUTTON ===== */
+        .back-link {
+            display: inline-block;
+            background: #1f7a5c;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 12px 24px;
+            border-radius: 999px;
+            margin: 10px 0 40px;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .back-link:hover,
+        .back-link:focus-visible {
+            background: #4f9ea8;
+            color: #ffffff;
+            outline: none;
+        }
+    </style>
+</head>
+<body class="about-page">
+
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home Page</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="purchase.html">Purchase</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </nav>
+
+        <img src="logo.jpg" alt="Forme &amp; Flow logo" class="nav-logo">
+    </header>
+
+    <main>
+        <h1>Flexible Calorie Tracking</h1>
+
+        <!-- Daily Structure -->
+        <section class="plan plan-1">
+            <h2>Daily Structure &amp; The 80/20 Rule</h2>
+            <div class="table-wrap">
+                <table class="three-col">
+                    <thead>
+                        <tr>
+                            <th>Principle</th>
+                            <th>Target</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Calorie &amp; protein budget</td>
+                            <td>1.6–2.0g protein / kg</td>
+                            <td>Hit your daily calorie ceiling and minimum protein goal (typically 1.6–2.0g per kg of body weight) first, then fill the remaining calories flexibly with carbohydrates and fats based on personal preference.</td>
+                        </tr>
+                        <tr>
+                            <td>80% Whole-Food Foundation</td>
+                            <td>80% whole foods</td>
+                            <td>Dedicate ~80% of daily calories to lean meats, eggs, dairy, legumes, whole grains, fruits, and vegetables for micronutrients, fiber (25–35g daily), and fullness.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 7-Day Rotation -->
+        <section class="plan plan-2">
+            <h2>7-Day Flexible Calorie Rotation (80% Base + 20% Flex)</h2>
+            <div class="table-wrap">
+                <table class="meal-plan">
+                    <thead>
+                        <tr>
+                            <th>Day</th>
+                            <th>Nutrient-Dense Meals (80%)</th>
+                            <th>Built-In Flexible Allowance (20%)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Monday</td>
+                            <td>Egg toast; chicken burrito wrap; steak &amp; potatoes</td>
+                            <td>½ cup vanilla ice cream with dark chocolate</td>
+                        </tr>
+                        <tr>
+                            <td>Tuesday</td>
+                            <td>Greek yogurt &amp; oats; tuna salad sandwich; salmon &amp; rice</td>
+                            <td>2 squares of milk chocolate &amp; a latte</td>
+                        </tr>
+                        <tr>
+                            <td>Wednesday</td>
+                            <td>Protein smoothie; turkey &amp; avocado bowl; chicken stir-fry</td>
+                            <td>1 small bakery cookie or brownie square</td>
+                        </tr>
+                        <tr>
+                            <td>Thursday</td>
+                            <td>Cottage cheese &amp; fruit; lentil soup &amp; chicken; shrimp pasta</td>
+                            <td>1 glass of wine or sparkling mocktail + parmesan</td>
+                        </tr>
+                        <tr>
+                            <td>Friday</td>
+                            <td>Scrambled eggs &amp; rye toast; grilled chicken Caesar salad</td>
+                            <td>2 slices of thin-crust pizza for dinner</td>
+                        </tr>
+                        <tr>
+                            <td>Saturday</td>
+                            <td>Protein pancakes; light vegetable &amp; tofu soup; grilled fish</td>
+                            <td>Burger with a side of shared fries at dinner</td>
+                        </tr>
+                        <tr>
+                            <td>Sunday</td>
+                            <td>Omelet with feta &amp; veggies; chicken quinoa bowl; roast turkey</td>
+                            <td>1 slice of homemade cake or pastry</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Sample 1-Day Plan -->
+        <section class="plan plan-3">
+            <h2>Sample 1-Day Flexible Calorie Plan (~2,000 kcal | ~140g Protein)</h2>
+            <p class="plan-desc">This example demonstrates how a structured nutrient-dense base leaves room for a restaurant-style lunch or evening treat:</p>
+            <div class="table-wrap">
+                <table class="meal-details">
+                    <thead>
+                        <tr>
+                            <th>Meal</th>
+                            <th>Time</th>
+                            <th>Dish &amp; Ingredients</th>
+                            <th>Calories</th>
+                            <th>Protein</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Breakfast</td>
+                            <td>8:00 AM</td>
+                            <td><strong>High-Volume Egg &amp; Toast Plate</strong><br>3 whole eggs scrambled with spinach and tomatoes, 2 slices whole-grain toast, and 1 medium orange.</td>
+                            <td>~460 kcal</td>
+                            <td>26g</td>
+                        </tr>
+                        <tr>
+                            <td>Lunch</td>
+                            <td>1:00 PM</td>
+                            <td><strong>Flexible Burrito Wrap (Home or Takeout)</strong><br>1 large flour tortilla filled with 140g grilled chicken breast, ½ cup black beans, ¼ cup shredded cheese, salsa, and lettuce.</td>
+                            <td>~580 kcal</td>
+                            <td>48g</td>
+                        </tr>
+                        <tr>
+                            <td>Afternoon Snack</td>
+                            <td>4:30 PM</td>
+                            <td><strong>Greek Yogurt &amp; Berries</strong><br>1 cup non-fat plain Greek yogurt sweetened with 1 teaspoon honey and ½ cup mixed berries.</td>
+                            <td>~190 kcal</td>
+                            <td>22g</td>
+                        </tr>
+                        <tr>
+                            <td>Dinner</td>
+                            <td>7:30 PM</td>
+                            <td><strong>Steak, Crispy Potatoes &amp; Greens</strong><br>140g sirloin steak, 180g air-fried baby potatoes, and roasted green beans cooked with 1 teaspoon olive oil.</td>
+                            <td>~520 kcal</td>
+                            <td>38g</td>
+                        </tr>
+                        <tr>
+                            <td>Evening Flexible Treat</td>
+                            <td>9:00 PM</td>
+                            <td><strong>Dark Chocolate &amp; Ice Cream</strong><br>1 scoop (½ cup) vanilla ice cream topped with 15g dark chocolate chips.</td>
+                            <td>~250 kcal</td>
+                            <td>4g</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Habits -->
+        <section class="plan plan-4">
+            <h2>Practical Execution &amp; Tracking Habits</h2>
+            <div class="table-wrap">
+                <table class="habits">
+                    <thead>
+                        <tr>
+                            <th>Habit</th>
+                            <th>What to Do</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Track calorie-dense foods accurately</td>
+                            <td>Weigh or measure cooking oils, nut butters, cheeses, dressings, and sweets (which carry high calories in small portions), while estimating low-calorie fibrous vegetables loosely.</td>
+                        </tr>
+                        <tr>
+                            <td>Pre-log your treat</td>
+                            <td>Enter your planned flexible food or restaurant meal into your tracking app in the morning, then build your protein-rich meals around the remaining calories.</td>
+                        </tr>
+                        <tr>
+                            <td>Weekly calorie averaging</td>
+                            <td>If you eat 300 kcal over your target at a Saturday dinner, reduce intake by 100 kcal per day over the next three days rather than skipping meals or over-restricting.</td>
+                        </tr>
+                        <tr>
+                            <td>Safety considerations</td>
+                            <td>Keep daily intake above safe metabolic minimums (at least 1,200 kcal for women and 1,500 kcal for men), and avoid strict calorie counting if you have a history of disordered eating.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <a href="services.html" class="back-link">← Go back to services</a>
+    </main>
+
+</body>
+</html>

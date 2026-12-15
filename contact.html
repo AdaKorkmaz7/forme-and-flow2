@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Forme &amp; Flow</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    :root {
+      --green-dark:  #2f6f4f;   
+      --green-main:  #4f9d73;   
+      --green-light: #e3f4ea;   
+      --mint-bg:     #eaf7ef;   
+      --dot-color:   #bfe3cd;  
+      --text-dark:   #24362c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--text-dark);
+      background-color: #f4f9f6;
+      background-image: radial-gradient(rgba(31, 122, 92, 0.12) 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+      line-height: 1.6;
+    }
+
+    .site-nav {
+      background: var(--green-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 14px 40px;
+    }
+    .site-nav .logo {
+      color: #fff;
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+    .site-nav ul { list-style: none; display: flex; gap: 26px; flex-wrap: wrap; }
+    .site-nav a.link {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.2s;
+    }
+    .site-nav a.link:hover,
+    .site-nav a.link.active { border-bottom-color: #fff; }
+
+    /* ===== HERO ===== */
+    .hero {
+      text-align: center;
+      padding: 70px 20px 50px;
+    }
+    .hero h1 { font-size: 2.6rem; color: var(--green-dark); margin-bottom: 12px; }
+    .hero p  { max-width: 620px; margin: 0 auto; font-size: 1.1rem; }
+
+    /* ===== 4 BİLGİ KARTI ===== */
+    .info-cards {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+    }
+    .card {
+      background: var(--green-light);
+      border: 2px solid var(--green-main);
+      border-radius: 16px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(47, 111, 79, 0.12);
+    }
+    .card .icon { font-size: 2rem; margin-bottom: 8px; }
+    .card h3 { color: var(--green-dark); margin-bottom: 6px; }
+    .card p  { font-size: 0.95rem; }
+
+    /* ===== FORM + GÖRSEL ===== */
+    .contact-main {
+      max-width: 1100px;
+      margin: 60px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 34px;
+      align-items: stretch;
+    }
+    .form-box {
+      background: #fff;
+      border: 2px solid var(--green-main);
+      border-radius: 18px;
+      padding: 34px;
+      box-shadow: 0 6px 14px rgba(47, 111, 79, 0.15);
+    }
+    .form-box h2 { color: var(--green-dark); margin-bottom: 6px; }
+    .form-box .sub { margin-bottom: 22px; font-size: 0.95rem; }
+
+    label { display: block; font-weight: 600; margin: 14px 0 6px; color: var(--green-dark); }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid var(--dot-color);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 1rem;
+      background: var(--mint-bg);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--green-main);
+      background: #fff;
+    }
+    textarea { resize: vertical; min-height: 130px; }
+
+    .btn {
+      margin-top: 22px;
+      width: 100%;
+      padding: 14px;
+      background: var(--green-dark);
+      color: #fff;
+      border: none;
+      border-radius: 30px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn:hover { background: var(--green-main); transform: translateY(-2px); }
+
+    .photo-box {
+  position: relative;
+  border-radius: 18px;
+  min-height: 420px;
+  overflow: hidden;
+  background-color: var(--green-main);
+  box-shadow: 0 6px 14px rgba(47, 111, 79, 0.2);
+}
+.photo-box img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.photo-box::after { 
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(47, 111, 79, 0.4);
+}
+.photo-text {
+  position: absolute;
+  left: 28px;
+  bottom: 28px;
+  z-index: 2;
+  color: #fff;
+}
+.photo-text h3 { font-size: 1.5rem; margin-bottom: 6px; }
+    .faq { max-width: 800px; margin: 0 auto 60px; padding: 0 20px; }
+    .faq h2 { text-align: center; color: var(--green-dark); margin-bottom: 22px; }
+    details {
+      background: var(--green-light);
+      border: 2px solid var(--green-main);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+    }
+    summary { cursor: pointer; font-weight: 600; color: var(--green-dark); }
+    details p { margin-top: 10px; }
+
+    .cta-band {
+      background:
+        linear-gradient(rgba(47, 111, 79, 0.65), rgba(47, 111, 79, 0.65)),
+        url("images/contact-band.jpg") center/cover no-repeat;
+      background-color: var(--green-dark);
+      color: #fff;
+      text-align: center;
+      padding: 80px 20px;
+    }
+    .cta-band h2 { font-size: 2rem; margin-bottom: 10px; }
+    .cta-band p  { margin-bottom: 24px; }
+    .cta-band a {
+      display: inline-block;
+      background: #fff;
+      color: var(--green-dark);
+      padding: 12px 30px;
+      border-radius: 30px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s;
+    }
+    .cta-band a:hover { transform: translateY(-3px); }
+
+    footer {
+      background: var(--green-dark);
+      color: #fff;
+      text-align: center;
+      padding: 24px 20px;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 800px) {
+      .site-nav { padding: 14px 20px; }
+      .site-nav ul { gap: 14px; margin-top: 10px; }
+      .contact-main { grid-template-columns: 1fr; }
+      .photo-box { min-height: 260px; }
+      .hero h1 { font-size: 2rem; }
+    }
+    .about-page {
+  position: relative;
+  overflow-x: hidden;
+}
+.about-page::before,
+.about-page::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  z-index: -1;
+  pointer-events: none;
+}
+.about-page::before {
+  width: 420px;
+  height: 420px;
+  background: rgba(31, 122, 92, 0.10);
+  top: 120px;
+  left: -140px;
+}
+.about-page::after {
+  width: 360px;
+  height: 360px;
+  background: rgba(74, 156, 166, 0.12);
+  bottom: 40px;
+  right: -120px;
+}
+  </style>
+</head>
+
+<body class="about-page">
+  <header>
+  <nav class="site-nav">
+    <a href="index.html" class="logo">Forme &amp; Flow</a>
+    <ul>
+      <li><a class="link" href="index.html">Home Page</a></li>
+      <li><a class="link" href="about.html">About Us</a></li>
+      <li><a class="link" href="services.html">Services</a></li>
+      <li><a class="link" href="purchase.html">Purchase</a></li>
+      <li><a class="link active" href="contact.html">Contact Us</a></li>
+    </ul>
+  </nav>
+  </header>
+ 
+  <section class="hero">
+    <h1>Get in Touch</h1>
+    <p>Questions about our programs, products or shipping? Lucy and Lily would love to hear from you.</p>
+  </section>
+
+  <section class="info-cards">
+    <div class="card">
+      <div class="icon">📧</div>
+      <h3>Email</h3>
+      <p>hello@formeandflow.com</p>
+    </div>
+    <div class="card">
+      <div class="icon">📞</div>
+      <h3>Phone</h3>
+      <p>+90 530 135 1515</p>
+    </div>
+    <div class="card">
+      <div class="icon">📍</div>
+      <h3>Studio</h3>
+      <p> Postane, Eflatun Sk. No:8, 34940 Tuzla,<br>Istanbul, Türkiye</p>
+    </div>
+    <div class="card">
+      <div class="icon">🕒</div>
+      <h3>Hours</h3>
+      <p>Mon–Fri: 09:00–18:00<br>Sat: 10:00–14:00</p>
+    </div>
+  </section>
+
+  <section class="contact-main">
+    <div class="form-box">
+      <h2>Send Us a Message</h2>
+      <p class="sub">We usually reply within 24 hours.</p>
+
+      <form action="#" method="post">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" placeholder="Your name" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+
+        <label for="topic">Topic</label>
+        <select id="topic" name="topic">
+          <option>Workout programs</option>
+          <option>Diet programs</option>
+          <option>Equipment / Purchase</option>
+          <option>Shipping &amp; delivery</option>
+          <option>Other</option>
+        </select>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="How can we help you?" required></textarea>
+
+        <button type="submit" class="btn">Send Message</button>
+      </form>
+    </div>
+
+    <div class="photo-box">
+      <img src="contactus.jpg" alt="Forme &amp; Flow studio">
+      <div class="photo-text">
+        <h3>Let's move together</h3>
+        <p>Every journey starts with a simple hello.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="faq">
+    <h2>Frequently Asked Questions</h2>
+
+    <details>
+      <summary>Do you ship worldwide?</summary>
+      <p>We ship our own equipment to most countries around the world. Shipping costs are shown at checkout.</p>
+    </details>
+    <details>
+      <summary>Are the programs suitable for beginners?</summary>
+      <p>Yes! Our Beginner Full-Body Routine and Low-Impact Cardio Flow are designed for people just starting out.</p>
+    </details>
+    <details>
+      <summary>Can I get a personalised plan?</summary>
+      <p>Send us a message with your goals and we will point you to the best program for you.</p>
+    </details>
+  </section>
+
+  <section class="cta-band">
+    <h2>Ready to get started?</h2>
+    <p>Explore our programs and find your flow.</p>
+    <a href="services.html">View Services</a>
+  </section>
+
+  <footer>
+    &copy; 2026 Forme &amp; Flow. All rights reserved.
+  </footer>
+
+</body>
+</html>

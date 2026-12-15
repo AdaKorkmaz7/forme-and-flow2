@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Swimmer's Core &amp; Mobility | Forme &amp; Flow</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ===== BASE (same as services.html) ===== */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f4f9f6;
+            color: #1f2d2a;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #1f7a5c;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .nav-logo {
+            height: 90px;
+            border-radius: 16px;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        nav a {
+            display: block;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: background 0.2s;
+        }
+
+        nav a:hover {
+            background: #c7c0e0;
+            color: #1f2d2a;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 32px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            color: #1f7a5c;
+            font-size: 2.4rem;
+            margin-bottom: 20px;
+        }
+
+        /* ===== BACKGROUND (dots + soft circles, same as services.html) ===== */
+        .about-page {
+            position: relative;
+            overflow-x: hidden;
+            background-color: #f4f8f5;
+            background-image: radial-gradient(rgba(31, 122, 92, 0.12) 1.5px, transparent 1.5px);
+            background-size: 28px 28px;
+        }
+
+        .about-page::before,
+        .about-page::after {
+            content: "";
+            position: fixed;
+            border-radius: 50%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .about-page::before {
+            width: 420px;
+            height: 420px;
+            background: rgba(31, 122, 92, 0.10);
+            top: 120px;
+            left: -140px;
+        }
+
+        .about-page::after {
+            width: 360px;
+            height: 360px;
+            background: rgba(74, 156, 166, 0.12);
+            bottom: 40px;
+            right: -120px;
+        }
+
+        /* ===== PHASE SECTIONS ===== */
+        .phase {
+            margin-bottom: 36px;
+        }
+
+        .phase-1 {
+            --accent: #1f7a5c;
+            --soft: #e8f4ee;
+        }
+
+        .phase-2 {
+            --accent: #590b75;
+            --soft: #f3e6fa;
+        }
+
+        .phase h2 {
+            font-size: 1.5rem;
+            margin: 40px 0 14px;
+            padding-left: 14px;
+            border-left: 6px solid var(--accent);
+            color: var(--accent);
+        }
+
+        .phase-desc {
+            margin: 0 0 16px;
+            color: #4a5a52;
+            font-size: 1.05rem;
+        }
+
+        /* ===== TABLES ===== */
+        .table-wrap {
+            overflow-x: auto;
+            border-radius: 14px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+        }
+
+        table {
+            width: 100%;
+            min-width: 640px;
+            border-collapse: collapse;
+            background: #ffffff;
+        }
+
+        th {
+            background: var(--accent);
+            color: #ffffff;
+            text-align: left;
+            padding: 14px 16px;
+            font-size: 0.95rem;
+            letter-spacing: 0.03em;
+        }
+
+        td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #e6ece9;
+            vertical-align: top;
+            line-height: 1.6;
+        }
+
+        tbody tr:nth-child(even) {
+            background: var(--soft);
+        }
+
+        tbody tr:hover {
+            background: #fff6d6;
+        }
+
+        /* 3 columns: Movement | Sets & Reps | Cues */
+        td.movement {
+            font-weight: 700;
+            color: var(--accent);
+            min-width: 190px;
+        }
+
+        td.prescription {
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        td.cues {
+            color: #33423d;
+        }
+
+        /* ===== BACK BUTTON ===== */
+        .back-link {
+            display: inline-block;
+            background: #1f7a5c;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 12px 24px;
+            border-radius: 999px;
+            margin: 10px 0 40px;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .back-link:hover,
+        .back-link:focus-visible {
+            background: #4f9ea8;
+            color: #ffffff;
+            outline: none;
+        }
+    </style>
+</head>
+<body class="about-page">
+
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home Page</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="purchase.html">Purchase</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </nav>
+
+        <img src="logo.jpg" alt="Forme &amp; Flow logo" class="nav-logo">
+    </header>
+
+    <main>
+        <h1>Swimmer's Core &amp; Mobility Routine</h1>
+
+        <!-- Phase 1 -->
+        <section class="phase phase-1">
+            <h2>Phase 1: Mobility Warm-Up (8–10 Minutes)</h2>
+            <p class="phase-desc">Focus on controlled breathing and smooth transitions without forcing end-ranges. Rest 30 seconds between sets.</p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Movement</th>
+                            <th>Sets &amp; Reps</th>
+                            <th>Setup &amp; Form Cues</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="movement">Cat-Cow to Thread the Needle</td>
+                            <td class="prescription">2 sets × 6 reps / side</td>
+                            <td class="cues">Start on hands and knees with wrists under shoulders and knees under hips. Reach one arm under your torso, resting your shoulder and temple on the floor to rotate the upper back.</td>
+                        </tr>
+                        <tr>
+                            <td class="movement">Wall Slides (Scapular Rotation)</td>
+                            <td class="prescription">2 sets × 10 reps</td>
+                            <td class="cues">Stand with your back, hips, and head flat against a wall, feet 6 inches forward. Press forearms and backs of hands into the wall in a "W" shape and slide upward into a "Y" without arching your lower back.</td>
+                        </tr>
+                        <tr>
+                            <td class="movement">90/90 Hip Switches</td>
+                            <td class="prescription">2 sets × 8 reps (alt.)</td>
+                            <td class="cues">Sit tall with both knees bent at 90 degrees (one leg in front, one to the side). Keep your chest upright as you rotate both knees smoothly to the opposite side.</td>
+                        </tr>
+                        <tr>
+                            <td class="movement">Ankle Dorsiflexion &amp; Plantarflexion Rocks</td>
+                            <td class="prescription">2 sets × 10 reps / ankle</td>
+                            <td class="cues">Kneel on one knee and gently drive your front knee forward over your toes while keeping the heel planted, then sit back onto your heels to stretch the tops of your feet for a better flutter kick.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Phase 2 -->
+        <section class="phase phase-2">
+            <h2>Phase 2: Swimmer's Core Circuit (15–20 Minutes)</h2>
+            <p class="phase-desc">Complete all exercises in order for 3 rounds total, resting 45 seconds between exercises and 90 seconds between rounds.</p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Movement</th>
+                            <th>Sets &amp; Reps / Time</th>
+                            <th>Setup &amp; Form Cues</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="movement">Hollow Body Hold</td>
+                            <td class="prescription">3 sets × 25–40 sec</td>
+                            <td class="cues">Lie flat on your back, press your lower back firmly into the floor, lift your shoulder blades and straight legs a few inches off the ground, and reach your arms overhead in a tight streamline position.</td>
+                        </tr>
+                        <tr>
+                            <td class="movement">Dead Bug (Contralateral)</td>
+                            <td class="prescription">3 sets × 8 reps / side</td>
+                            <td class="cues">Lie on your back with arms straight above shoulders and knees bent at 90 degrees over hips. Slowly extend your right arm overhead and left leg straight out without letting your lower back lift off the mat.</td>
+                        </tr>
+                        <tr>
+                            <td class="movement">Side Plank with Hip Dip &amp; Reach</td>
+                            <td class="prescription">3 sets × 10 reps / side</td>
+                            <td class="cues">Stack your elbow directly beneath your shoulder with feet stacked or staggered. Lower your hip gently toward the floor, lift back to a straight line, and thread your top arm under your ribcage.</td>
+                        </tr>
+                        <tr>
+                            <td class="movement">Superman Swimmers</td>
+                            <td class="prescription">3 sets × 12 reps / side</td>
+                            <td class="cues">Lie face down with legs straight and forehead resting lightly on a folded towel. Lift opposite arm and leg slightly off the floor while keeping your neck neutral and glutes engaged.</td>
+                        </tr>
+                        <tr>
+                            <td class="movement">Pallof Press (Anti-Rotation)</td>
+                            <td class="prescription">3 sets × 10 reps / side</td>
+                            <td class="cues">Anchor a resistance band at chest height and stand sideways to the anchor with knees slightly bent. Hold the band at your sternum and press straight forward, resisting the pull to twist your torso.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <a href="services.html" class="back-link">← Go back to services</a>
+    </main>
+
+</body>
+</html>

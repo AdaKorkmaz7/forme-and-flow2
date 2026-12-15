@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Low-Impact Cardio Flow | Forme &amp; Flow</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ===== BASE (same as services.html) ===== */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f4f9f6;
+            color: #1f2d2a;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #1f7a5c;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .nav-logo {
+            height: 90px;
+            border-radius: 16px;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        nav a {
+            display: block;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: background 0.2s;
+        }
+
+        nav a:hover {
+            background: #c7c0e0;
+            color: #1f2d2a;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 32px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            color: #1f7a5c;
+            font-size: 2.4rem;
+            margin-bottom: 20px;
+        }
+
+        /* ===== BACKGROUND (dots + soft circles, same as services.html) ===== */
+        .about-page {
+            position: relative;
+            overflow-x: hidden;
+            background-color: #f4f8f5;
+            background-image: radial-gradient(rgba(31, 122, 92, 0.12) 1.5px, transparent 1.5px);
+            background-size: 28px 28px;
+        }
+
+        .about-page::before,
+        .about-page::after {
+            content: "";
+            position: fixed;
+            border-radius: 50%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .about-page::before {
+            width: 420px;
+            height: 420px;
+            background: rgba(31, 122, 92, 0.10);
+            top: 120px;
+            left: -140px;
+        }
+
+        .about-page::after {
+            width: 360px;
+            height: 360px;
+            background: rgba(74, 156, 166, 0.12);
+            bottom: 40px;
+            right: -120px;
+        }
+
+        /* ===== PHASE SECTIONS ===== */
+        .phase {
+            margin-bottom: 36px;
+        }
+
+        .phase-1 {
+            --accent: #1f7a5c;
+            --soft: #e8f4ee;
+        }
+
+        .phase-2 {
+            --accent: #590b75;
+            --soft: #f3e6fa;
+        }
+
+        .phase-3 {
+            --accent: #2f6fb0;
+            --soft: #e9f1fa;
+        }
+
+        .phase h2 {
+            font-size: 1.5rem;
+            margin: 40px 0 14px;
+            padding-left: 14px;
+            border-left: 6px solid var(--accent);
+            color: var(--accent);
+        }
+
+        .phase-intro {
+            margin: 0 0 16px;
+            color: #4a5a52;
+            font-size: 1.05rem;
+        }
+
+        /* ===== TABLES ===== */
+        .table-wrap {
+            overflow-x: auto;
+            border-radius: 14px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+        }
+
+        table {
+            width: 100%;
+            min-width: 640px;
+            border-collapse: collapse;
+            background: #ffffff;
+        }
+
+        th {
+            background: var(--accent);
+            color: #ffffff;
+            text-align: left;
+            padding: 14px 16px;
+            font-size: 0.95rem;
+            letter-spacing: 0.03em;
+        }
+
+        td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #e6ece9;
+            vertical-align: top;
+            line-height: 1.6;
+        }
+
+        tbody tr:nth-child(even) {
+            background: var(--soft);
+        }
+
+        tbody tr:hover {
+            background: #fff6d6;
+        }
+
+        /* Shared columns: name + time / work-rest */
+        td:first-child {
+            font-weight: 700;
+            color: var(--accent);
+            min-width: 170px;
+        }
+
+        td:nth-child(2) {
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        /* 3-column tables (Phase 1 and Phase 3): Name | Time | Cues */
+        .three-col td:nth-child(3) {
+            color: #33423d;
+        }
+
+        /* 4-column table (Phase 2): Exercise | Work/Rest | Focus | Cue */
+        .circuit td:nth-child(3) {
+            color: #4a5a55;
+        }
+
+        .circuit td:nth-child(4) {
+            color: #33423d;
+        }
+
+        /* ===== BACK BUTTON ===== */
+        .back-link {
+            display: inline-block;
+            background: #1f7a5c;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 12px 24px;
+            border-radius: 999px;
+            margin: 10px 0 40px;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .back-link:hover,
+        .back-link:focus-visible {
+            background: #4f9ea8;
+            color: #ffffff;
+            outline: none;
+        }
+    </style>
+</head>
+<body class="about-page">
+
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home Page</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="purchase.html">Purchase</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </nav>
+
+        <img src="logo.jpg" alt="Forme &amp; Flow logo" class="nav-logo">
+    </header>
+
+    <main>
+        <h1>Low-Impact Cardio Flow</h1>
+
+        <section class="phase phase-1">
+            <h2>Phase 1: Warm-Up &amp; Mobility Flow (4 Minutes)</h2>
+            <p class="phase-intro">Perform each movement smoothly for 60 seconds, focusing on controlled breathing and joint range of motion.</p>
+            <div class="table-wrap">
+                <table class="three-col">
+                    <thead>
+                        <tr>
+                            <th>Movement</th>
+                            <th>Time</th>
+                            <th>Setup &amp; Form Cues</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>March in Place with Arm Sweeps</td>
+                            <td>60 sec</td>
+                            <td>Lift knees to hip height while sweeping arms overhead on the inhale and lowering them on the exhale.</td>
+                        </tr>
+                        <tr>
+                            <td>Step-Touch with Chest Opener</td>
+                            <td>60 sec</td>
+                            <td>Step side to side while pulling elbows back to squeeze your shoulder blades together.</td>
+                        </tr>
+                        <tr>
+                            <td>Hip Hinge to Overhead Reach</td>
+                            <td>60 sec</td>
+                            <td>Push hips back with a soft bend in the knees, then stand tall and reach both arms up.</td>
+                        </tr>
+                        <tr>
+                            <td>Torso Rotations with Heel Pivot</td>
+                            <td>60 sec</td>
+                            <td>Keep your core braced and rotate your upper body side to side, pivoting your back heel to protect your knees.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="phase phase-2">
+            <h2>Phase 2: Main Circuit</h2>
+            <div class="table-wrap">
+                <table class="circuit">
+                    <thead>
+                        <tr>
+                            <th>Exercise</th>
+                            <th>Work / Rest</th>
+                            <th>Primary Focus</th>
+                            <th>Key Form Cue</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Squat to Knee Drive</td>
+                            <td>45s / 15s</td>
+                            <td>Glutes, Quads, Core</td>
+                            <td>Sit hips back into a shallow squat, stand up, and drive one knee toward your opposite elbow.</td>
+                        </tr>
+                        <tr>
+                            <td>Lateral Step-Out with Overhead Press</td>
+                            <td>45s / 15s</td>
+                            <td>Shoulders, Inner/Outer Thighs</td>
+                            <td>Step wide to the right, press arms overhead, return to center, and alternate sides.</td>
+                        </tr>
+                        <tr>
+                            <td>Reverse Lunge to Front Kick</td>
+                            <td>45s / 15s</td>
+                            <td>Hamstrings, Balance, Core</td>
+                            <td>Step one foot back into a controlled lunge, then swing the same leg forward into a low, controlled kick.</td>
+                        </tr>
+                        <tr>
+                            <td>Low-Impact Standing Mountain Climbers</td>
+                            <td>45s / 15s</td>
+                            <td>Cardio, Hip Flexors, Shoulders</td>
+                            <td>Drive knees upward at a brisk pace while reaching opposite hands toward the ceiling.</td>
+                        </tr>
+                        <tr>
+                            <td>Side-to-Side Sumo Squat Reach</td>
+                            <td>45s / 15s</td>
+                            <td>Adductors, Obliques</td>
+                            <td>Take a wide stance with toes pointed slightly out; shift weight side to side while reaching toward the opposite shin.</td>
+                        </tr>
+                        <tr>
+                            <td>Inchworm Walkout to Shoulder Tap</td>
+                            <td>45s / 15s</td>
+                            <td>Core, Chest, Hamstrings</td>
+                            <td>Hinge down, walk hands out to a high plank, tap each shoulder once without swaying hips, and walk hands back to stand.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="phase phase-3">
+            <h2>Phase 3: Cool-Down &amp; Stretching (3 Minutes)</h2>
+            <p class="phase-intro">Hold each stretch for 45 seconds per side or position to gradually lower your heart rate.</p>
+            <div class="table-wrap">
+                <table class="three-col">
+                    <thead>
+                        <tr>
+                            <th>Stretch</th>
+                            <th>Hold</th>
+                            <th>Setup &amp; Form Cues</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Standing Quad Stretch</td>
+                            <td>45 sec per side</td>
+                            <td>Hold onto a wall or chair for balance, pull one heel toward your glute, and keep your knees aligned.</td>
+                        </tr>
+                        <tr>
+                            <td>Hamstring &amp; Calf Stretch</td>
+                            <td>45 sec per side</td>
+                            <td>Extend one heel forward with toes pointed up, hinge slightly at the hips, and keep your back flat.</td>
+                        </tr>
+                        <tr>
+                            <td>Deep Breathing &amp; Side Bend</td>
+                            <td>45 sec per side</td>
+                            <td>Reach one arm overhead and lean gently to the opposite side while taking slow, deep breaths.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <a href="services.html" class="back-link">← Go back to services</a>
+    </main>
+
+</body>
+</html>
